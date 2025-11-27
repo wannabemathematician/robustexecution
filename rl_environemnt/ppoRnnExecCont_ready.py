@@ -11,6 +11,15 @@ environment, we will login and enable wandb logging in addition to console print
 """
 _WANDB_KEY = os.environ.get("WANDB_API_KEY")
 wandb = None
+
+
+
+from os import listdir
+from os.path import isfile, join
+mypath = os.path.abspath('./')
+onlyfiles = [f for f in listdir(mypath) if not isfile(join(mypath, f))]
+
+print('Files in directory:', onlyfiles)
 if _WANDB_KEY:
     try:
         import wandb as _wandb
@@ -536,7 +545,7 @@ def make_train(config):
 
 if __name__ == "__main__":
     # Setup experiment directory structure
-    experiments_dir = "/home/duser/experiments"
+    experiments_dir = "/home/duser/robustexecution/experiments"
     os.makedirs(experiments_dir, exist_ok=True)
     
     # Generate experiment name: exp_<number>_<timestamp>
@@ -595,7 +604,7 @@ if __name__ == "__main__":
         # "WINDOW_INDEX": 0,
         "WINDOW_INDEX": -1,
         "DEBUG": True,
-        "ATFOLDER": "/home/duser",
+        "ATFOLDER": "/home/duser/robustexecution/",
         "TASKSIDE":'sell',
         "REWARD_LAMBDA":1,
         "ACTION_TYPE":"pure",
@@ -648,7 +657,7 @@ if __name__ == "__main__":
     # +++++ Single GPU +++++
 
     # # +++++ Multiple GPUs +++++
-    num_devices = 4
+    num_devices = 1
     rng = jax.random.PRNGKey(30)
     rngs = jax.random.split(rng, num_devices)
     train_fn = lambda rng: make_train(ppo_config)(rng)
